@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-srb
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.srbmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-srb")
+  (:iri-base "https://itonami.cloud/ns/srb-market-entry-compliance#")
+
+  (class :srb-market-entry-compliance/OperatorEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:srb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :srb-market-entry-compliance/entityId)
+    (:required [:srb-market-entry-compliance/entityId :srb-market-entry-compliance/legalName :srb-market-entry-compliance/jurisdictionCode :srb-market-entry-compliance/incorporationDate :srb-market-entry-compliance/isNonResident])
+    (:invariant "A PibRegistration may only be created when the associated OperatorEntity has either an active AprRegistration or isNonResident=true with a d")
+    (:meaning "Domain invariant enforcing that a PIB is only assigned to an entity with a valid APR registration or as a non-resident permanent business un"))
+
+  (class :srb-market-entry-compliance/PibRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:srb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :srb-market-entry-compliance/pibId)
+    (:required [:srb-market-entry-compliance/pibId :srb-market-entry-compliance/assignmentDate :srb-market-entry-compliance/status :srb-market-entry-compliance/isPermanentBusinessUnit :srb-market-entry-compliance/entityId])
+    (:invariant "A TenderParticipation may only reference a ProcurementPhase whose startDate is after the completion of all prior phases in the sequence for")
+    (:meaning "Lifecycle invariant ensuring procurement phases follow the statutory sequence defined by Zakon o javnim nabavkama."))
+
+  (class :srb-market-entry-compliance/AprRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:srb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :srb-market-entry-compliance/aprEntryId)
+    (:required [:srb-market-entry-compliance/aprEntryId :srb-market-entry-compliance/registrationNumber :srb-market-entry-compliance/registrationDate :srb-market-entry-compliance/activityCode :srb-market-entry-compliance/entityId])
+    (:invariant "The isFulfilled property of a ComplianceObligation may only be set to true when the current timestamp is before or equal to the obligation's")
+    (:meaning "Temporal invariant preventing fulfillment of a compliance obligation after its statutory deadline has passed."))
+
+  (class :srb-market-entry-compliance/ProcurementPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:srb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :srb-market-entry-compliance/phaseId)
+    (:required [:srb-market-entry-compliance/phaseId :srb-market-entry-compliance/phaseName :srb-market-entry-compliance/startDate :srb-market-entry-compliance/endDate :srb-market-entry-compliance/isCompleted :srb-market-entry-compliance/participationId])
+    (:invariant "An OperatorEntity with isNonResident=true must have at least one PibRegistration where isPermanentBusinessUnit=true.")
+    (:meaning "Structural invariant ensuring non-resident operators are properly flagged and linked to their permanent business unit registrations."))
+
+  (class :srb-market-entry-compliance/TenderParticipation
+    (:extends [:kotoba/Resource])
+    (:implements [:srb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :srb-market-entry-compliance/participationId)
+    (:required [:srb-market-entry-compliance/participationId :srb-market-entry-compliance/tenderReference :srb-market-entry-compliance/submissionDate :srb-market-entry-compliance/isQualified :srb-market-entry-compliance/bidAmount :srb-market-entry-compliance/entityId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of the operator entity's participation in a specific public tender published on the Portal javnih nabavki."))
+
+  (class :srb-market-entry-compliance/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:srb-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :srb-market-entry-compliance/obligationId)
+    (:required [:srb-market-entry-compliance/obligationId :srb-market-entry-compliance/legalBasis :srb-market-entry-compliance/deadline :srb-market-entry-compliance/isFulfilled :srb-market-entry-compliance/entityId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A statutory compliance obligation derived from Serbian legislation (ZPPPA, ZPPPA, ZPPPA) that the operator entity must satisfy."))
+
+  (relation :srb-market-entry-compliance/operatorHasPibRegistration
+    (:from :srb-market-entry-compliance/OperatorEntity)
+    (:to :srb-market-entry-compliance/PibRegistration)
+    (:foreign-key :srb-market-entry-compliance/entityId))
+
+  (relation :srb-market-entry-compliance/operatorHasAprRegistration
+    (:from :srb-market-entry-compliance/OperatorEntity)
+    (:to :srb-market-entry-compliance/AprRegistration)
+    (:foreign-key :srb-market-entry-compliance/entityId))
+
+  (relation :srb-market-entry-compliance/operatorParticipatesInTender
+    (:from :srb-market-entry-compliance/OperatorEntity)
+    (:to :srb-market-entry-compliance/TenderParticipation)
+    (:foreign-key :srb-market-entry-compliance/entityId))
+
+  (relation :srb-market-entry-compliance/tenderParticipationInvolvesPhase
+    (:from :srb-market-entry-compliance/TenderParticipation)
+    (:to :srb-market-entry-compliance/ProcurementPhase)
+    (:foreign-key :srb-market-entry-compliance/participationId))
+
+  (relation :srb-market-entry-compliance/operatorSubjectToObligation
+    (:from :srb-market-entry-compliance/OperatorEntity)
+    (:to :srb-market-entry-compliance/ComplianceObligation)
+    (:foreign-key :srb-market-entry-compliance/entityId))
+
+  (action :srb-market-entry-compliance/register-pib-for-operator
+    (:target :srb-market-entry-compliance/PibRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate or record a PIB tax-identification assignment for an operator entity via Poreska uprava, including non-resident permanent business units under Art. 26 ZPPPA."))
+
+  (action :srb-market-entry-compliance/file-apr-registration
+    (:target :srb-market-entry-compliance/AprRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit or update a business register entry with the Agencija za privredne registre for the operator entity."))
+
+  (action :srb-market-entry-compliance/submit-tender-bid
+    (:target :srb-market-entry-compliance/TenderParticipation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the operator entity's bid submission for a public tender published on the Portal javnih nabavki."))
+
+  (action :srb-market-entry-compliance/advance-procurement-phase
+    (:target :srb-market-entry-compliance/ProcurementPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a procurement phase as completed and transition to the next phase in the tender lifecycle."))
+
+  (action :srb-market-entry-compliance/fulfill-compliance-obligation
+    (:target :srb-market-entry-compliance/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record that a statutory compliance obligation has been satisfied and update its fulfillment status."))
+
+)
