@@ -1,5 +1,3 @@
-export { advanceProcurementPhase } from './actions/advanceProcurementPhase.js';
-export { fileAprRegistration } from './actions/fileAprRegistration.js';
-export { fulfillComplianceObligation } from './actions/fulfillComplianceObligation.js';
-export { registerPibForOperator } from './actions/registerPibForOperator.js';
-export { submitTenderBid } from './actions/submitTenderBid.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OperatorEntity } from './OperatorEntity.js';
+import type { Iso3166SrbSchemeEntry } from './Iso3166SrbSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PibRegistration {
+export namespace Iso3166SrbReceipt {
   export type PropertyKeys =
-    | 'assignmentDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPermanentBusinessUnit'
-    | 'pibId'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly operatorEntity: $SingleLinkAccessor<OperatorEntity>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166SrbSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignmentDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignmentDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +58,6 @@ export namespace PibRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +70,39 @@ export namespace PibRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'IsPermanentBusinessUnit'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPermanentBusinessUnit: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PibId'
+     *   display name: 'ReceiptId'
      */
-    readonly pibId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace PibRegistration {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PibRegistration, PibRegistration.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166SrbReceipt, Iso3166SrbReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PibRegistration.Props = keyof PibRegistration.Props,
-  > = $Osdk.Instance<PibRegistration, OPTIONS, K>;
+    K extends keyof Iso3166SrbReceipt.Props = keyof Iso3166SrbReceipt.Props,
+  > = $Osdk.Instance<Iso3166SrbReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PibRegistration.Props = keyof PibRegistration.Props,
+    K extends keyof Iso3166SrbReceipt.Props = keyof Iso3166SrbReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PibRegistration extends $ObjectTypeDefinition {
+export interface Iso3166SrbReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PibRegistration';
-  primaryKeyApiName: 'pibId';
+  apiName: 'Iso3166SrbReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PibRegistration.ObjectSet;
-    props: PibRegistration.Props;
-    linksType: PibRegistration.Links;
-    strictProps: PibRegistration.StrictProps;
-    requiredProps: 'pibId';
-    apiName: 'PibRegistration';
-    description: "A PIB (Poreski identifikacioni broj) tax-identification record assigned by Poreska uprava, including to non-resident entities' permanent business units under Art. 26 ZPPPA.";
-    displayName: 'PIB Tax Registration';
+    objectSet: Iso3166SrbReceipt.ObjectSet;
+    props: Iso3166SrbReceipt.Props;
+    linksType: Iso3166SrbReceipt.Links;
+    strictProps: Iso3166SrbReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166SrbReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-SRB.';
+    displayName: 'ISO3166-SRB Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,24 @@ export interface PibRegistration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operatorEntity: $ObjectMetadata.Link<OperatorEntity, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166SrbSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'pibId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignmentDate'
+       *   display name: 'CanonicalTargetId'
        */
-      assignmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +193,6 @@ export interface PibRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +205,39 @@ export interface PibRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPermanentBusinessUnit'
+       *   display name: 'OntologyVerificationState'
        */
-      isPermanentBusinessUnit: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PibId'
+       *   display name: 'ReceiptId'
        */
-      pibId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface PibRegistration extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PibRegistration';
+    rid: 'ri.Iso3166SrbReceipt';
     status: 'ACTIVE';
-    titleProperty: 'pibId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PibRegistration = {
+export const Iso3166SrbReceipt = {
   type: 'object',
-  apiName: 'PibRegistration',
+  apiName: 'Iso3166SrbReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'pibId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PibRegistration',
+    rid: 'ri.Iso3166SrbReceipt',
   },
-} satisfies PibRegistration & { internalDoNotUseMetadata: { rid: string } } as PibRegistration;
+} satisfies Iso3166SrbReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166SrbReceipt;

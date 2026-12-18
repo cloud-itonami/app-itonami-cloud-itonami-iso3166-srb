@@ -1,22 +1,16 @@
-export {
-  advanceProcurementPhase,
-  fileAprRegistration,
-  fulfillComplianceObligation,
-  registerPibForOperator,
-  submitTenderBid,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AprRegistration,
-  ComplianceObligation,
-  OperatorEntity,
-  PibRegistration,
-  ProcurementPhase,
-  TenderParticipation,
+  RepositoryAnchor,
+  Iso3166SrbConceptNode,
+  Iso3166SrbCrosswalkEdge,
+  Iso3166SrbReceipt,
+  Iso3166SrbSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
